@@ -1,0 +1,59 @@
+/**
+ * SAFEHUB ESP32 EDGE NODE - HARDWARE CONFIGURATION TEMPLATE
+ * Copy this file to config.h and fill in your local Wi-Fi and Firebase settings.
+ */
+
+#ifndef SAFEHUB_CONFIG_H
+#define SAFEHUB_CONFIG_H
+
+// ============================================================
+// WIFI CONFIGURATION
+// ============================================================
+#define WIFI_SSID       "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD   "YOUR_WIFI_PASSWORD"
+#define WIFI_TIMEOUT_MS 20000
+
+// ============================================================
+// FIREBASE CONFIGURATION
+// ============================================================
+#define FIREBASE_RTDB_URL \
+  "https://YOUR_PROJECT_ID-default-rtdb.REGION.firebasedatabase.app"
+
+#define FIREBASE_RTDB_PATH \
+  "/sensorData/SAFEHUB_ESP32_01.json"
+
+#define FIREBASE_ENTRANCE_PATH \
+  "/shelterEvents/entrance/arrival.json"
+
+#define FIREBASE_GATE_EVENT_PATH \
+  "/shelterEvents/gate/latest.json"
+
+#define FIREBASE_AUTH_KEY ""
+
+// ============================================================
+// DEVICE CONFIGURATION
+// ============================================================
+#define DEVICE_ID  "SAFEHUB_ESP32_01"
+#define SHELTER_ID "shelter_central_high"
+
+// ============================================================
+// SENSOR FEATURE FLAGS
+// ============================================================
+#define ENABLE_FLAME_SENSOR   true
+#define ENABLE_DHT11          true
+#define ENABLE_IR_ENTRANCE    true
+#define ENABLE_IR_EXIT        true
+#define ENABLE_BUZZER         true
+#define ENABLE_STATUS_LED     true
+
+// ============================================================
+// HARDWARE PIN DEFINITIONS (ESP32 DevKit V1)
+// ============================================================
+#define PIN_FLAME_DO   21  // Optical flame sensor digital input (active LOW)
+#define PIN_DHT11       4  // DHT11 temperature/humidity single-wire bus
+#define PIN_IR_ENTRANCE 33 // Outer IR transit beam sensor (active LOW)
+#define PIN_IR_EXIT     27 // Inner IR transit beam sensor (active LOW)
+#define PIN_BUZZER     13  // Emergency buzzer output (active HIGH)
+#define PIN_STATUS_LED  2  // Onboard blue status/heartbeat LED
+
+#endif // SAFEHUB_CONFIG_H
